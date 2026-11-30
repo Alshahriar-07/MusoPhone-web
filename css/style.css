@@ -81,31 +81,31 @@ a{color:inherit;text-decoration:none}
 .more:hover{text-decoration:underline}
 .cta{display:flex;flex-direction:column;gap:16px;justify-content:center;align-items:center;margin-top:32px}
 
-/* Hero platform CTAs: one balanced row, Windows first */
+/* Hero platform CTAs: glass capsules matching the track selector below */
 .hero-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(960px,100%);margin-inline:auto;text-align:left}
-.pbtn{position:relative;display:flex;align-items:center;gap:11px;min-height:64px;padding:10px 13px 10px 11px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(22,22,24,.62);color:#f5f5f7;overflow:hidden;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 10px 26px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s}
-.pbtn:hover{background:rgba(38,38,42,.78);border-color:rgba(255,255,255,.28);transform:translateY(-1px);box-shadow:0 18px 36px -24px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.1)}
+.pbtn{position:relative;display:flex;align-items:center;gap:11px;min-height:64px;padding:9px 14px 9px 9px;border-radius:9999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.055);color:#f5f5f7;overflow:hidden;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px -24px rgba(0,0,0,.9);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s,color .25s}
+.pbtn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 16px 34px -26px rgba(0,0,0,.95)}
 .pbtn:active{transform:translateY(0) scale(.992)}
-.pbtn-win{background:linear-gradient(180deg,#fff,#e9e9ee);border-color:rgba(255,255,255,.72);color:#151517;box-shadow:0 16px 36px -20px rgba(0,0,0,.95),inset 0 1px 0 #fff}
-.pbtn-win:hover{background:linear-gradient(180deg,#fff,#f3f3f6);border-color:#fff;color:#151517;box-shadow:0 22px 44px -24px rgba(0,0,0,1),inset 0 1px 0 #fff}
-.pbtn-ic{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;flex:none;color:#f5f5f7;transition:background .25s,border-color .25s,color .25s}
+.pbtn-win{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 32px -24px rgba(0,0,0,.95)}
+.pbtn-win:hover{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 34px -26px rgba(0,0,0,1)}
+.pbtn-ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;flex:none;color:#f5f5f7;transition:background .25s,border-color .25s,color .25s}
 .pbtn-ic svg{width:19px;height:19px}
-.pbtn-win .pbtn-ic{background:#111114;border-color:#111114;color:#fff}
-.pbtn-win:hover .pbtn-ic{background:#000;border-color:#000}
+.pbtn-win .pbtn-ic{background:#f5f5f7;border-color:#f5f5f7;color:#111114}
 .pbtn-android .pbtn-ic{color:#9fe3b8}
 .pbtn-web .pbtn-ic{color:#9dc7ff}
-.pbtn:hover .pbtn-ic{border-color:rgba(255,255,255,.2)}
+.pbtn:hover .pbtn-ic{border-color:rgba(255,255,255,.18)}
+.pbtn-win:hover .pbtn-ic{background:#fff;border-color:#fff}
 .pbtn .btn-stack{flex:1;min-width:0}
-.pbtn .btn-stack b{display:block;font-size:.9375rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pbtn .btn-stack small{display:block;font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#a1a1a6;opacity:1}
-.pbtn-win .btn-stack b{font-size:.9688rem}
-.pbtn-win .btn-stack small{color:#6e6e73}
+.pbtn .btn-stack b{display:block;font-size:.9375rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f5f5f7}
+.pbtn .btn-stack small{display:block;font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#98989d;opacity:1}
+.pbtn-win .btn-stack b{font-size:.9688rem;color:#fff}
+.pbtn-win .btn-stack small{color:#c7c7cc}
 .pbtn-go{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.06);color:rgba(245,245,247,.7);transition:transform .25s,background .25s,color .25s}
 .pbtn-go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pbtn:hover .pbtn-go{background:rgba(255,255,255,.12);color:#fff;transform:translateY(1px)}
 .pbtn-web:hover .pbtn-go{transform:translate(1px,-1px)}
-.pbtn-win .pbtn-go{background:rgba(0,0,0,.07);color:#1d1d1f}
-.pbtn-win:hover .pbtn-go{background:rgba(0,0,0,.11);color:#000}
+.pbtn-win .pbtn-go{background:rgba(255,255,255,.1);color:#fff}
+.pbtn-win:hover .pbtn-go{background:rgba(255,255,255,.16);color:#fff}
 @media (max-width:900px){
  .hero-platforms{grid-template-columns:repeat(2,minmax(0,1fr));width:min(640px,100%)}
  .pbtn-win{grid-column:1/-1}
