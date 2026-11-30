@@ -31,7 +31,7 @@ for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) if (!ids.includes(id)) e
 if (!html.includes('<link rel="canonical" href="https://musophone.vercel.app/">')) errors.push("Canonical URL changed");
 
 // The hero must expose all three platforms and route downloads through the API.
-const heroStart = html.indexOf('<div class="hero-platforms">');
+const heroStart = html.indexOf('<div class="hero-platforms"');
 const hero = heroStart === -1 ? "" : html.slice(heroStart, html.indexOf("</header>", heroStart));
 for (const label of ["Download for Windows", "Download for Android", "Open Web Player"]) {
   if (!hero.includes(`<b>${label}</b>`)) errors.push(`Hero is missing the ${label} CTA`);

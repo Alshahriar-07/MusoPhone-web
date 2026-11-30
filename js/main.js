@@ -250,3 +250,75 @@ try {
 } catch (err) {
   console.error("Module 8 error:", err);
 }
+
+/* --- Module 9: Hero platform capsule --- */
+try {
+(function(){
+  var wrap=document.querySelector(".hero-platforms");
+  if(!wrap)return;
+  var links=[].slice.call(wrap.querySelectorAll(".pbtn")),active=null,timer=null,keyboard=false;
+  if(!links.length)return;
+
+  function setActive(link){
+    clearTimeout(timer);
+    if(link===active)return;
+    active=link;
+    links.forEach(function(a){a.classList.toggle("is-active",a===link)});
+  }
+  function clearActive(){
+    clearTimeout(timer);
+    active=null;
+    links.forEach(function(a){a.classList.remove("is-active")});
+  }
+  function collapseSoon(delay){
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      if(keyboard&&wrap.contains(document.activeElement))return;
+      active=null;
+      links.forEach(function(a){a.classList.remove("is-active")});
+    },delay);
+  }
+
+  links.forEach(function(a){
+    /* Mouse/pen hover previews a platform. Touch ignores hover and uses taps. */
+    a.addEventListener("pointerenter",function(e){
+      if(e.pointerType==="touch")return;
+      keyboard=false;
+      setActive(a);
+    });
+    /* Tab focus reveals the full label; pointer focus does not pin it open. */
+    a.addEventListener("focus",function(){if(keyboard)setActive(a)});
+    /* First tap opens the platform; the next tap follows the real link. */
+    a.addEventListener("click",function(e){
+      if(active!==a){
+        e.preventDefault();
+        keyboard=false;
+        setActive(a);
+      }
+    });
+  });
+
+  /* Keep the capsule open while the pointer travels between the three icons. */
+  wrap.addEventListener("pointerenter",function(){clearTimeout(timer)});
+  wrap.addEventListener("pointerleave",function(e){
+    if(e.pointerType==="touch")return;
+    collapseSoon(180);
+  });
+  wrap.addEventListener("focusout",function(e){
+    if(wrap.contains(e.relatedTarget))return;
+    keyboard=false;
+    collapseSoon(140);
+  });
+
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Tab"||e.key==="ArrowRight"||e.key==="ArrowLeft"||e.key==="Home"||e.key==="End")keyboard=true;
+  },true);
+  document.addEventListener("pointerdown",function(e){
+    if(wrap.contains(e.target))return;
+    keyboard=false;
+    if(e.pointerType==="touch")clearActive();
+  },true);
+})();
+} catch (err) {
+  console.error("Module 9 error:", err);
+}
