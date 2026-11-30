@@ -78,7 +78,7 @@ addEventListener("resize",function(){if(!tick){tick=true;requestAnimationFrame(u
 addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 ["ca","cb"].forEach(function(id){document.getElementById(id).setAttribute("pathLength","1")});
 if(reduce||!("IntersectionObserver" in window))return;
-var els=[].slice.call(document.querySelectorAll("main .lead,.facts>div,.bento>.t,.specs>.sp,.wp-intro,.wp-tabs,.wp-notes>div,.creator-grid>article,.platform-badges,.get>*,footer .in"));
+var els=[].slice.call(document.querySelectorAll("main .lead,.facts>div,.bento>.t,.specs>.sp,.win-cta,.win-platform,.win-features>li,.wp-intro,.wp-tabs,.wp-notes>div,.creator-grid>article,.platform-badges,.get>*,.get-card,footer .in"));
 els.forEach(function(e){e.style.setProperty("--i",[].indexOf.call(e.parentElement.children,e)%3);e.classList.add("rv")});
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
 els.forEach(function(e){io.observe(e)});

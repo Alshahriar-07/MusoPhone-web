@@ -9,7 +9,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const errors = [], warnings = [];
 const html = read("index.html"), css = read("css/style.css"), js = read("js/main.js");
 
-for (const f of ["js/main.js", "api/download.js", "scripts/dev.js"]) {
+for (const f of ["js/main.js", "api/download.js", "scripts/dev.js", "scripts/build.js"]) {
   try { execFileSync(process.execPath, ["--check", path.join(root, f)], { stdio: "pipe" }); }
   catch (e) { errors.push(`${f}: ${e.stderr}`); }
 }
@@ -29,6 +29,24 @@ const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 ids.filter((id, i) => ids.indexOf(id) !== i).forEach((id) => errors.push(`Duplicate id: ${id}`));
 for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) if (!ids.includes(id)) errors.push(`Broken anchor: #${id}`);
 if (!html.includes('<link rel="canonical" href="https://musophone.vercel.app/">')) errors.push("Canonical URL changed");
+
+// The hero must expose all three platforms and route downloads through the API.
+const heroStart = html.indexOf('<div class="hero-platforms">');
+const hero = heroStart === -1 ? "" : html.slice(heroStart, html.indexOf("</header>", heroStart));
+for (const label of ["Download for Windows", "Download for Android", "Open Web Player"]) {
+  if (!hero.includes(`<b>${label}</b>`)) errors.push(`Hero is missing the ${label} CTA`);
+}
+if (!/href="\/api\/download\?platform=windows"/.test(hero)) errors.push("Windows hero CTA must use /api/download?platform=windows");
+if (!/href="\/api\/download"/.test(hero)) errors.push("Android hero CTA must use /api/download");
+if (!/href="https:\/\/musophone-web\.vercel\.app\/"/.test(hero)) errors.push("Web Player hero CTA must use the official URL");
+if (/class="cta-sub"/.test(hero)) errors.push("Redundant hero text links found below the platform buttons");
+if ((html.match(/href="\/api\/download\?platform=windows"/g) || []).length < 3) errors.push("Every Windows download must use /api/download?platform=windows");
+if (/data-win-download|musophone-win-download/.test(html + js)) errors.push("Legacy build-time Windows link found; route Windows through /api/download");
+
+if (/class="win-(app|fig|mini)"/.test(html)) errors.push("Fabricated Windows app mockup found; use a real screenshot or a typographic layout");
+if (/https?:\/\/[^"'\s]+\.(exe|msi|apk)/i.test(html + js + css)) errors.push("Installer or APK URL is hardcoded; use WLINK/DLINK");
+if (!/^WLINK=/m.test(read(".env.example"))) errors.push(".env.example must declare WLINK=");
+if (!/^DLINK=/m.test(read(".env.example"))) errors.push(".env.example must declare DLINK=");
 for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(tag)) errors.push(`Image without alt: ${tag.slice(0, 80)}`);
 if (/data:image\/(png|jpe?g|webp);base64/.test(html + js + css)) errors.push("Inline base64 raster image found");
 

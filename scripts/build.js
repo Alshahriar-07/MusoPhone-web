@@ -13,7 +13,6 @@ execFileSync(process.execPath, [path.join(__dirname, "check.js")], { stdio: "inh
 // Everything the live site needs. Local scratch files (old.html, test.html, Backup/, ...)
 // and build tooling stay out of the deployment.
 const entries = [
-  "index.html",
   "favicon.ico",
   "icon-192.png",
   "icon-256.png",
@@ -38,4 +37,7 @@ for (const entry of entries) {
   }
   fs.cpSync(from, path.join(out, entry), { recursive: true });
 }
-console.log(`Staged ${entries.length} entries into public/`);
+
+// index.html is static. Installer and APK URLs stay server-side in api/download.js.
+fs.copyFileSync(path.join(root, "index.html"), path.join(out, "index.html"));
+console.log(`Staged ${entries.length + 1} entries into public/`);
